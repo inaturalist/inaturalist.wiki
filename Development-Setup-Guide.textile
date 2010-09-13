@@ -1,50 +1,36 @@
 THIS GUIDE IS UNDER DEVELOPMENT, please contribute at your next development install
 
-h2. Software
+h2. Assumptions
 
-You'll want to install the following things:
+The guide starts out assuming you have git installed. 
+
+h2. Summary
+
+By the end of this guide you should have the following software installed. If you already have a program in the correct version, you should skip its installation steps.
+* iNaturalist Source
 * Ruby
-* rubygems and a boatload of gems (TODO: either get geminstaller working, freeze them in the repo, or list them here)
+* A variety of rubygems
 * Rails
-* Subversion client
 * MySQL
-* Sphinx
-* your favorite editor
+* Sphinx (DB index daemon)
 
-h2. Checking Out the Source git
+h2. Operating System Specific Configuration
 
-git clone git@github.com:inaturalist/inaturalist.git
-
-h2. Mac OS X Example
+h3. Mac OS X Example
 
 # Get XCode: http://developer.apple.com/technology/xcode.html
 # Get Macports: http://www.macports.org/install.php
 # @sudo port install rb-rubygems@ (This will install the latest Ruby as well)
-# @sudo gem install -v 2.1.1 rails@ (See source:trunk/config/environment.rb for the most up-to-date version)
-# @sudo port install subversion@
+# @sudo gem install -v 2.1.1 rails@ (See source:config/environment.rb for the most up-to-date version)
 # @sudo port install mysql5+server@ (This might take a little extra config...)
 # @sudo port install sphinx@
 
-Ok, here's how you'd go about installing the gems you need (this applies to any *nix):
-
-<pre><code>sudo gem sources -a http://gems.github.com
-sudo gem install ruby-debug hpricot
-sudo rake gems:install
-</code></pre>
-
-h3. Configure the Rails App
-
-# Make 2 new databases called @inaturalist_development@ and @inaturalist_test@
-# Copy @trunk/config/database.yml.example@ to @trunk/config/database.yml@ and edit the user / password / socket etc appropriately
-# Copy @trunk/config/gmaps_api_key.yml.example@ to @trunk/config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
-
-h2. Ubuntu 8.04 (Hardy) Example
+h3. Ubuntu 8.04 (Hardy) Example
 
 See: https://help.ubuntu.com/community/RubyOnRails for more information.
-# @sudo apt-get install subversion@
 # @sudo apt-get install ruby-full build-essential@ (Install Ruby)
-# Install rubygems
 
+# Install rubygems
 <pre><code>wget http://rubyforge.org/frs/download.php/38646/rubygems-1.2.0.tgz
 tar xzvf rubygems-1.2.0.tgz
 cd rubygems-1.2.0
@@ -53,11 +39,11 @@ sudo ln -s /usr/bin/gem1.8 /usr/bin/gem
 sudo gem update --system 
 </code></pre>
 
-# @sudo gem install -v=2.1.1 rails@ (See source:trunk/config/environment.rb for the most up-to-date version)
-# @sudo apt-get install mysql-client-5.0 mysql-server-5.0@ (This might take a little extra config...)
+# @sudo gem install -v=2.1.1 rails@ (See source:config/environment.rb for the most up-to-date version)
+# @sudo apt-get install mysql-client-5.0 mysql-server-5.0@ (You will need to add a root user)
 # @sudo apt-get install imagemagick@ (image manipulation suite)
-# Install Sphinx, compiled from source at http://www.sphinxsearch.com/downloads.html
 
+# Install Sphinx, compiled from source at http://www.sphinxsearch.com/downloads.html
 <pre><code>apt-get install libmysql++-dev
 wget http://www.sphinxsearch.com/downloads/sphinx-0.9.8.1.tar.gz
 sudo tar xzvf sphinx-0.9.8.1.tar.gz
@@ -67,6 +53,31 @@ sudo make
 sudo make install
 </code></pre>
 
+h2. Checking Out the Source git
+
+git clone git@github.com:inaturalist/inaturalist.git
+
+h2. Setting Up the Database
+
+# Make 2 new databases called @ inaturalist_development @ and @ inaturalist_test @
+
+<pre><code>CREATE database inaturalist_development; 
+CREATE database inaturalist_test;
+GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;
+GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;</code></pre>
+
+h2. Copy and Edit the Configuration Files
+
+You need to open each of these files and change them to match your system settings.
+
+# Copy @config/database.yml.example@ to @config/database.yml@ 
+# Copy @config/gmaps_api_key.yml.example@ to @config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
+# Copy @config/smtp.yml.example@ to @config/smtp.yml@.  This is required for the system to send emails. The development server is set to not send emails by default.
+# Copy @config/config.yml.example@ to @config/config.yml@.  This file contains all of the security keys iNaturalist uses (Flickr, session key, etc). Replace the place-holder keys with real keys for each service.
+# Copy @config/geoip.yml.example@ to @config/geoip.yml@.  Download the geodatabase according to the instructions in the file and set the path appropriately. 
+
+h2. Installing the Gems
+
 Ok, here's how you'd go about installing the gems you need (this applies to any *nix):
 
 <pre><code>sudo gem sources -a http://gems.github.com
@@ -75,22 +86,10 @@ sudo gem install ruby-debug hpricot
 sudo rake gems:install
 </code></pre>
 
-h3. Configure the Rails App
-
-# Make 2 new databases called {{{ inaturalist_development }}} and {{{ inaturalist_test }}}
-
-<pre><code>CREATE database inaturalist_development; 
-CREATE database inaturalist_test;
-GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;
-GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;</code></pre>
-
-# Copy @trunk/config/database.yml.example@ to @trunk/config/database.yml@ and edit the user / password / socket etc appropriately. I have the socket set to @/var/run/mysqld/mysqld.sock@.
-# Copy @trunk/config/gmaps_api_key.yml.example@ to @trunk/config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
-# Copy @trunk/config/smtp.yml.example@ to @trunk/config/smtp.yml@.  This is required for the system to send emails. The development server is set to not send emails by default.
-
 h2. Initialize the Database
 
 <pre><code>rake db:schema:load                       # load the db schema
+rake thinking_sphinx:configure
 rake thinking_sphinx:index                # build Sphinx index
 rake thinking_sphinx:start                # start the searchd daemon
 
