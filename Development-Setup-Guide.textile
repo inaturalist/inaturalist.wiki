@@ -21,7 +21,7 @@ h3. Mac OS X Example
 # Get XCode: http://developer.apple.com/technology/xcode.html
 # Get Macports: http://www.macports.org/install.php
 # @sudo port install rb-rubygems@ (This will install the latest Ruby as well)
-# @sudo gem install -v 2.1.1 rails@ (See source:config/environment.rb for the most up-to-date version)
+# @sudo gem install -v 2.3.4 rails@ (See source:config/environment.rb for the most up-to-date version)
 # @sudo port install mysql5+server@ (This might take a little extra config...)
 # @sudo port install sphinx@
 
@@ -39,7 +39,7 @@ sudo ln -s /usr/bin/gem1.8 /usr/bin/gem
 sudo gem update --system 
 </code></pre>
 
-# @sudo gem install -v=2.1.1 rails@ (See source:config/environment.rb for the most up-to-date version)
+# @sudo gem install -v=2.3.4 rails@ (See source:config/environment.rb for the most up-to-date version)
 # @sudo apt-get install mysql-client-5.0 mysql-server-5.0@ (You will need to add a root user)
 # @sudo apt-get install imagemagick@ (image manipulation suite)
 
