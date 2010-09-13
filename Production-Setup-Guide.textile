@@ -1,0 +1,115 @@
+THIS GUIDE IS UNDER DEVELOPMENT, please contribute at your next development install
+
+h2. Assumptions
+
+I began this process on a server with a working Drupal/Apache/MySQL server so I skipped any steps that were taken care of already. Starting from installing Passenger, all steps should be in place, but not necessarily tested. 
+
+h2. Summary
+
+By the end of this guide you should have the following software installed. If you already have a program in the correct version, you should skip its installation steps.
+* iNaturalist Source
+* Ruby
+* A variety of rubygems
+* Rails
+* MySQL
+* Sphinx (DB index daemon)
+* Apache
+* Passenger
+* Capistrano (either on the server or your local machine)
+
+You may use other servers/technologies at your own risk. Please share your experience if you do.
+
+h2. Operating System Specific Configuration
+
+h3. Ubuntu 8.04 (Hardy) Example
+
+See: https://help.ubuntu.com/community/RubyOnRails for more information.
+# @sudo apt-get install ruby-full build-essential@ (Install Ruby)
+
+# Install rubygems
+<pre><code>wget http://rubyforge.org/frs/download.php/38646/rubygems-1.2.0.tgz
+tar xzvf rubygems-1.2.0.tgz
+cd rubygems-1.2.0
+sudo ruby setup.rb
+sudo ln -s /usr/bin/gem1.8 /usr/bin/gem
+sudo gem update --system 
+</code></pre>
+
+# @sudo gem install -v=2.1.1 rails@ (See source:config/environment.rb for the most up-to-date version)
+# @sudo apt-get install mysql-client-5.0 mysql-server-5.0@ (You will need to add a root user)
+# @sudo apt-get install imagemagick@ (image manipulation suite)
+
+# Install Sphinx, compiled from source at http://www.sphinxsearch.com/downloads.html
+<pre><code>apt-get install libmysql++-dev
+wget http://www.sphinxsearch.com/downloads/sphinx-0.9.8.1.tar.gz
+sudo tar xzvf sphinx-0.9.8.1.tar.gz
+cd sphinx-0.9.8.1/
+sudo ./configure
+sudo make
+sudo make install
+</code></pre>
+
+h2. Checking Out the Source git
+
+git clone git@github.com:inaturalist/inaturalist.git
+
+h2. Setting Up the Database
+
+# Make 2 new databases called @ inaturalist_development @ and @ inaturalist_test @
+
+<pre><code>CREATE database inaturalist_development; 
+CREATE database inaturalist_test;
+GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;
+GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;</code></pre>
+
+h2. Copy and Edit the Configuration Files
+
+You need to open each of these files and change them to match your system settings.
+
+# Copy @config/database.yml.example@ to @config/database.yml@ 
+# Copy @config/gmaps_api_key.yml.example@ to @config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
+# Copy @config/smtp.yml.example@ to @config/smtp.yml@.  This is required for the system to send emails. The development server is set to not send emails by default.
+# Copy @config/config.yml.example@ to @config/config.yml@.  This file contains all of the security keys iNaturalist uses (Flickr, session key, etc). Replace the place-holder keys with real keys for each service.
+# Copy @config/geoip.yml.example@ to @config/geoip.yml@.  Download the geodatabase according to the instructions in the file and set the path appropriately. 
+
+h2. Installing the Gems
+
+Ok, here's how you'd go about installing the gems you need (this applies to any *nix):
+
+<pre><code>sudo gem sources -a http://gems.github.com
+sudo gem install --source http://www.loonsoft.com/recaptcha/pkg/ recaptcha
+sudo gem install ruby-debug hpricot bluecloth
+sudo rake gems:install
+</code></pre>
+
+h2. Initialize the Database
+
+<pre><code>rake db:schema:load                       # load the db schema
+rake thinking_sphinx:configure
+rake thinking_sphinx:index                # build Sphinx index
+rake thinking_sphinx:start                # start the searchd daemon
+
+script/runner tools/load_sources.rb       # load entries in the sources table
+script/runner tools/load_iconic_taxa.rb   # load iconic taxa into the taxa table
+script/runner tools/load_goals.rb         # load default goals
+</code></pre>
+
+h2. VHost
+
+TODO
+
+h2. Optional
+
+h3. Running a map tile server
+
+We've started experimenting with hosting our own map tiles, starting with a simple layer of observation points.  If you just want to get a feel for what the tiles will look like, you can change the @tile_servers: observations@ setting in @config.yml@ to point to @http://inaturalist.org/observations/tiles@.
+
+Serving tiles showing observations from your own database requires installing "Mapnik":http://mapnik.org.  That's a process unto itself, but for iNat you'll need to make sure you compile it with "GDAL":http://gdal.org/ and "OGR":http://gdal.org/ogr/ support.  Follow the "Mapnik installation instructions":http://mapnik.org/documentation/install/, and if they fail you, Ken-ichi has some notes on his attempts to install it with "Macports":http://selfsolved.com/problems/installing-mapnik-in-os-x-with-m and in "Ubuntu 8.04":http://kueda.net/blog/2009/09/07/installing-mapnik-on-an-ubunto-8-04-slice/.  There are also some "experimental GUI installers":http://dbsgeo.com/downloads/mapnik/osx/ for OS X.
+
+Once you have mapnik, things should be pretty straightforward:
+
+1. Generate the mapnik mapfile and OGR virtual data source file: @script/runner tools/build_observations_mapnik_xml.rb@.
+2. Download Dane Springmeyer's excellent "tilelite":http://bitbucket.org/springmeyer/tilelite/ server.
+3. Run @python liteserv.py /path/to/inat/config/observations.mapnik.xml@
+
+Assuming you've left the @tile_servers: observations@ setting in @config.yml@ as the default value of @http://localhost:8000@, you should be good to go.
