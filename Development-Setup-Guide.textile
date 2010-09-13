@@ -16,6 +16,7 @@ h2. Checking Out the Source git
 git clone git@github.com:inaturalist/inaturalist.git
 
 h2. Mac OS X Example
+
 # Get XCode: http://developer.apple.com/technology/xcode.html
 # Get Macports: http://www.macports.org/install.php
 # @sudo port install rb-rubygems@ (This will install the latest Ruby as well)
@@ -32,6 +33,7 @@ sudo rake gems:install
 </code></pre>
 
 h3. Configure the Rails App
+
 # Make 2 new databases called @inaturalist_development@ and @inaturalist_test@
 # Copy @trunk/config/database.yml.example@ to @trunk/config/database.yml@ and edit the user / password / socket etc appropriately
 # Copy @trunk/config/gmaps_api_key.yml.example@ to @trunk/config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
@@ -74,6 +76,7 @@ sudo rake gems:install
 </code></pre>
 
 h3. Configure the Rails App
+
 # Make 2 new databases called {{{ inaturalist_development }}} and {{{ inaturalist_test }}}
 
 <pre><code>CREATE database inaturalist_development; 
@@ -100,10 +103,25 @@ h2. Try Firing It Up
 
 @script/server@ should start up the server.  Presuming your db is running, it might even work...
 
-h2. (Optional) Create Test Users, Observations, and Posts
+h2. Optional
 
-# From a configured iNaturalist application, open the application console with {{{./script/console}}} and run the script below.
+h3. Create Test Users, Observations, and Posts
+
 <pre><code>script/runner tools/load_dummy_users.rb   
 script/runner tools/load_dummy_observations.rb   
 script/runner tools/load_dummy_posts.rb   
 </code></pre>
+
+h3. Running a tileserver
+
+We've started experimenting with hosting our own map tiles, starting with a simple layer of observation points.  If you just want to get a feel for what the tiles will look like, you can change the @tile_servers: observations@ setting in @config.yml@ to point to @http://inaturalist.org/observations/tiles@.
+
+Serving tiles showing observations from your own database requires installing "Mapnik":http://mapnik.org.  That's a process unto itself, but for iNat you'll need to make sure you compile it with "GDAL":http://gdal.org/ and "OGR":http://gdal.org/ogr/ support.  Follow the "Mapnik installation instructions":http://mapnik.org/documentation/install/, and if they fail you, Ken-ichi has some notes on his attempts to install it with "Macports":http://selfsolved.com/problems/installing-mapnik-in-os-x-with-m and in "Ubuntu 8.04":http://kueda.net/blog/2009/09/07/installing-mapnik-on-an-ubunto-8-04-slice/.  There are also some "experimental GUI installers":http://dbsgeo.com/downloads/mapnik/osx/ for OS X.
+
+Once you have mapnik, things should be pretty straightforward:
+
+1. Generate the mapnik mapfile and OGR virtual data source file: @script/runner tools/build_observations_mapnik_xml.rb@.
+2. Download Dane Springmeyer's excellent "tilelite":http://bitbucket.org/springmeyer/tilelite/ server.
+3. Run @python liteserv.py /path/to/inat/config/observations.mapnik.xml@
+
+Assuming you've left the @tile_servers: observations@ setting in @config.yml@ as the default value of @http://localhost:8000@, you should be good to go.
