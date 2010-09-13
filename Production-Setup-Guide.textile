@@ -23,6 +23,9 @@ h2. Operating System Specific Configuration
 
 h3. Ubuntu 8.04 (Hardy) Example
 
+# Install git
+ @ sudo apt-get install git-core @
+
 See: https://help.ubuntu.com/community/RubyOnRails for more information.
 # @sudo apt-get install ruby-full build-essential@ (Install Ruby)
 
