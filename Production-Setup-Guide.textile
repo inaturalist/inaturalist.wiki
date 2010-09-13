@@ -54,7 +54,13 @@ sudo make install
 
 h4. Install Passenger
 
-This "SliceHost Guide":http://articles.slicehost.com/2008/5/1/ubuntu-hardy-mod_rails-installation seems likea decent step-by-step.
+First:
+<pre><code>sudo apt-get install apache2-prefork-dev
+sudo apt-get install libapr1-dev
+sudo apt-get install libaprutil1-dev
+</code></pre>
+
+This "SliceHost Guide":http://articles.slicehost.com/2008/5/1/ubuntu-hardy-mod_rails-installation seems like a decent step-by-step.
 
 h2. Checking Out the Source git
 
