@@ -64,7 +64,7 @@ h2. Setting Up the Database
 <pre><code>CREATE database inaturalist_development; 
 CREATE database inaturalist_test;
 GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;
-GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;</code></pre>
+GRANT ALL PRIVILEGES ON inaturalist_test.* to your_user_name@localhost;</code></pre>
 
 h2. Copy and Edit the Configuration Files
 
