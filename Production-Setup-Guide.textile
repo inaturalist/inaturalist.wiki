@@ -2,7 +2,7 @@ THIS GUIDE IS UNDER DEVELOPMENT, please contribute at your next development inst
 
 h2. Assumptions
 
-I began this process on a server with a working Drupal/Apache/MySQL server so I skipped any steps that were taken care of already. Starting from installing Passenger, all steps should be in place, but not necessarily tested. 
+I began this process on a server with a working Drupal/Apache/MySQL server so I skipped any steps that were taken care of already. Starting from installing Passenger, all steps should be in place below, but not necessarily tested. 
 
 h2. Summary
 
@@ -48,6 +48,10 @@ sudo ./configure
 sudo make
 sudo make install
 </code></pre>
+
+h4. Install Passenger
+
+This "SliceHost Guide":http://articles.slicehost.com/2008/5/1/ubuntu-hardy-mod_rails-installation seems likea decent step-by-step.
 
 h2. Checking Out the Source git
 
