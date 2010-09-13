@@ -82,7 +82,7 @@ Ok, here's how you'd go about installing the gems you need (this applies to any 
 
 <pre><code>sudo gem sources -a http://gems.github.com
 sudo gem install --source http://www.loonsoft.com/recaptcha/pkg/ recaptcha
-sudo gem install ruby-debug hpricot
+sudo gem install ruby-debug hpricot bluecloth
 sudo rake gems:install
 </code></pre>
 
