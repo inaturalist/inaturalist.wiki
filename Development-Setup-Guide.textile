@@ -78,13 +78,14 @@ You need to open each of these files and change them to match your system settin
 
 h2. Installing the Gems
 
-Ok, here's how you'd go about installing the gems you need (this applies to any *nix):
+Ok, here's how you'd go about installing the gems you need (this applies to any nix). 
 
 <pre><code>sudo gem sources -a http://gems.github.com
-sudo gem install --source http://www.loonsoft.com/recaptcha/pkg/ recaptcha
-sudo gem install ruby-debug hpricot bluecloth
+sudo gem install ruby-debug bluecloth
 sudo rake gems:install
 </code></pre>
+
+This might get you all set up, but you will probably run into some dependency problems, mostly likely due to gems that depend on Rails components, which will probably try to install more recent versions than iNat needs.  Here's a "semi-recent list of working gem versions.":https://github.com/inaturalist/inaturalist/wiki/Gems
 
 h2. Initialize the Database
 
