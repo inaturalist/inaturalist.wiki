@@ -34,12 +34,6 @@ h2. Checking Out the Source git
 
 git clone git@github.com:inaturalist/inaturalist.git
 
-h2. Setting Up the Database
-
-<pre><code>rake db:setup</code></pre>
-
-This should work fine in development.  If you want to use a separate postgres user to connect, though, you will need to futz with permissions.
-
 h2. Copy and Edit the Configuration Files
 
 For each of the @config/*.example@ files, make copies and remove @.example@, and then edit them to fill in appropriate values.  Most of them are not required to just get started, but you will need to fill in some values if you want to do things like connect to Flickr or store photos to s3.
@@ -53,12 +47,23 @@ sudo rake gems:install
 
 This might get you all set up, but you will probably run into some dependency problems, mostly likely due to gems that depend on Rails components, which will probably try to install more recent versions than iNat needs.  Here's a "semi-recent list of working gem versions.":https://github.com/inaturalist/inaturalist/wiki/Gems
 
+h2. Setting Up the Database
+
+<pre><code>createdb template_postgis
+psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
+psql template_postgis < /path/to/postgis.sql
+psql template_postgis < /path/to/spatial_ref_sys.sql
+rake db:setup</code></pre>
+
+Note that this approach depends on leaving the @template@ option in the @database.yml@ file.  In theory Rails will use template_postgis as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
+
+If you want to use a separate postgres user to connect you will need to futz with permissions.  Paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like @/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql@
+
 h2. Initialize the Database
 
 You will need to be connected to the Internet for some of the data loading scripts.
 
-<pre><code>rake db:schema:load                       # load the db schema
-rake thinking_sphinx:configure
+<pre><code>rake thinking_sphinx:configure
 rake thinking_sphinx:index                # build Sphinx index
 rake thinking_sphinx:start                # start the searchd daemon
 
