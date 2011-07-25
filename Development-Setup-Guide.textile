@@ -1,4 +1,4 @@
-THIS GUIDE IS UNDER DEVELOPMENT, please contribute at your next development install
+HEADS UP: this is a pretty rough guide that may get out of date pretty quickly.  Contact "kueda":https://github.com/kueda if you run into problems.
 
 h2. Assumptions
 
@@ -11,7 +11,7 @@ By the end of this guide you should have the following software installed. If yo
 * Ruby
 * A variety of rubygems
 * Rails
-* MySQL
+* Postgres
 * Sphinx (DB index daemon)
 
 h2. Operating System Specific Configuration
@@ -21,37 +21,14 @@ h3. Mac OS X Example
 # Get XCode: http://developer.apple.com/technology/xcode.html
 # Get Macports: http://www.macports.org/install.php
 # @sudo port install rb-rubygems@ (This will install the latest Ruby as well)
-# @sudo gem install -v 2.3.4 rails@ (See source:config/environment.rb for the most up-to-date version)
-# @sudo port install mysql5+server@ (This might take a little extra config...)
-# @sudo port install sphinx@
+# @sudo gem install -v 2.3.12 rails@ (See source:config/environment.rb for the most up-to-date version)
+# @sudo port install postgis@ (This should also install postgresql)
+# @env ARCHFLAGS="-arch x86_64" gem install pg@ (the arch may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit probs and your unsure, you can view the arch a particular file was compiled against with @file `which ruby`@
+# @sudo port install sphinx@ (this should automatically detect that you have postgres installed and include the appropriate build flag)
 
-h3. Ubuntu 8.04 (Hardy) Example
+h3. Ubuntu Example
 
-See: https://help.ubuntu.com/community/RubyOnRails for more information.
-# @sudo apt-get install ruby-full build-essential@ (Install Ruby)
-
-# Install rubygems
-<pre><code>wget http://rubyforge.org/frs/download.php/38646/rubygems-1.2.0.tgz
-tar xzvf rubygems-1.2.0.tgz
-cd rubygems-1.2.0
-sudo ruby setup.rb
-sudo ln -s /usr/bin/gem1.8 /usr/bin/gem
-sudo gem update --system 
-</code></pre>
-
-# @sudo gem install -v=2.3.4 rails@ (See source:config/environment.rb for the most up-to-date version)
-# @sudo apt-get install mysql-client-5.0 mysql-server-5.0@ (You will need to add a root user)
-# @sudo apt-get install imagemagick@ (image manipulation suite)
-
-# Install Sphinx, compiled from source at http://www.sphinxsearch.com/downloads.html
-<pre><code>apt-get install libmysql++-dev
-wget http://www.sphinxsearch.com/downloads/sphinx-0.9.8.1.tar.gz
-sudo tar xzvf sphinx-0.9.8.1.tar.gz
-cd sphinx-0.9.8.1/
-sudo ./configure
-sudo make
-sudo make install
-</code></pre>
+Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine.
 
 h2. Checking Out the Source git
 
@@ -59,26 +36,15 @@ git clone git@github.com:inaturalist/inaturalist.git
 
 h2. Setting Up the Database
 
-# Make 2 new databases called @ inaturalist_development @ and @ inaturalist_test @
+<pre><code>rake db:setup</code></pre>
 
-<pre><code>CREATE database inaturalist_development; 
-CREATE database inaturalist_test;
-GRANT ALL PRIVILEGES ON inaturalist_development.* to your_user_name@localhost;
-GRANT ALL PRIVILEGES ON inaturalist_test.* to your_user_name@localhost;</code></pre>
+This should work fine in development.  If you want to use a separate postgres user to connect, though, you will need to futz with permissions.
 
 h2. Copy and Edit the Configuration Files
 
-You need to open each of these files and change them to match your system settings.
-
-# Copy @config/database.yml.example@ to @config/database.yml@ 
-# Copy @config/gmaps_api_key.yml.example@ to @config/gmaps_api_key.yml@.  The localhost:3000 key should work fine, but if you're using a different name or port, you'll need to make a new key at http://code.google.com/apis/maps/signup.html.
-# Copy @config/smtp.yml.example@ to @config/smtp.yml@.  This is required for the system to send emails. The development server is set to not send emails by default.
-# Copy @config/config.yml.example@ to @config/config.yml@.  This file contains all of the security keys iNaturalist uses (Flickr, session key, etc). Replace the place-holder keys with real keys for each service.
-# Copy @config/geoip.yml.example@ to @config/geoip.yml@.  Download the geodatabase according to the instructions in the file and set the path appropriately. 
+For each of the @config/*.example@ files, make copies and remove @.example@, and then edit them to fill in appropriate values.  Most of them are not required to just get started, but you will need to fill in some values if you want to do things like connect to Flickr or store photos to s3.
 
 h2. Installing the Gems
-
-Ok, here's how you'd go about installing the gems you need (this applies to any nix). 
 
 <pre><code>sudo gem sources -a http://gems.github.com
 sudo gem install ruby-debug bluecloth
@@ -89,6 +55,8 @@ This might get you all set up, but you will probably run into some dependency pr
 
 h2. Initialize the Database
 
+You will need to be connected to the Internet for some of the data loading scripts.
+
 <pre><code>rake db:schema:load                       # load the db schema
 rake thinking_sphinx:configure
 rake thinking_sphinx:index                # build Sphinx index
@@ -96,7 +64,6 @@ rake thinking_sphinx:start                # start the searchd daemon
 
 script/runner tools/load_sources.rb       # load entries in the sources table
 script/runner tools/load_iconic_taxa.rb   # load iconic taxa into the taxa table
-script/runner tools/load_goals.rb         # load default goals
 </code></pre>
 
 h2. Try Firing It Up
