@@ -19,12 +19,11 @@ h2. Operating System Specific Configuration
 h3. Mac OS X Example
 
 # Get XCode: http://developer.apple.com/technology/xcode.html
-# Get Macports: http://www.macports.org/install.php
-# @sudo port install rb-rubygems@ (This will install the latest Ruby as well)
+# Get homebrew: https://github.com/mxcl/homebrew/wiki/installation
 # @sudo gem install -v 2.3.12 rails@ (See source:config/environment.rb for the most up-to-date version)
-# @sudo port install postgis@ (This should also install postgresql)
+# @brew install postgis@ (This should also install postgresql)
 # @env ARCHFLAGS="-arch x86_64" gem install pg@ (the arch may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit probs and your unsure, you can view the arch a particular file was compiled against with @file `which ruby`@
-# @sudo port install sphinx@ (this should automatically detect that you have postgres installed and include the appropriate build flag)
+# @brew install sphinx@ (this should automatically detect that you have postgres installed and include the appropriate build flag)
 
 h3. Ubuntu Example
 
@@ -46,6 +45,8 @@ sudo rake gems:install
 </code></pre>
 
 This might get you all set up, but you will probably run into some dependency problems, mostly likely due to gems that depend on Rails components, which will probably try to install more recent versions than iNat needs.  Here's a "semi-recent list of working gem versions.":https://github.com/inaturalist/inaturalist/wiki/Gems
+
+You might also have to comment our some offending lines in @Rakefile@ and some require statements in @environment.rb@.
 
 h2. Setting Up the Database
 
