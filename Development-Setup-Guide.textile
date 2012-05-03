@@ -87,14 +87,4 @@ script/runner tools/load_dummy_posts.rb
 
 h3. Running a map tile server
 
-We've started experimenting with hosting our own map tiles, starting with a simple layer of observation points.  If you just want to get a feel for what the tiles will look like, you can change the @tile_servers: observations@ setting in @config.yml@ to point to @http://inaturalist.org/observations/tiles@.
-
-Serving tiles showing observations from your own database requires installing "Mapnik":http://mapnik.org.  That's a process unto itself, but for iNat you'll need to make sure you compile it with "GDAL":http://gdal.org/ and "OGR":http://gdal.org/ogr/ support.  Follow the "Mapnik installation instructions":http://mapnik.org/documentation/install/, and if they fail you, Ken-ichi has some notes on his attempts to install it with "Macports":http://selfsolved.com/problems/installing-mapnik-in-os-x-with-m and in "Ubuntu 8.04":http://kueda.net/blog/2009/09/07/installing-mapnik-on-an-ubunto-8-04-slice/.  There are also some "experimental GUI installers":http://dbsgeo.com/downloads/mapnik/osx/ for OS X.
-
-Once you have mapnik, things should be pretty straightforward:
-
-1. Generate the mapnik mapfile and OGR virtual data source file: @script/runner tools/build_observations_mapnik_xml.rb@.
-2. Download Dane Springmeyer's excellent "tilelite":http://bitbucket.org/springmeyer/tilelite/ server.
-3. Run @python liteserv.py /path/to/inat/config/observations.mapnik.xml@
-
-Assuming you've left the @tile_servers: observations@ setting in @config.yml@ as the default value of @http://localhost:8000@, you should be good to go.
+If you want to set up iNat GeoJSON tile server, check out "TileStache Setup":https://github.com/inaturalist/inaturalist/wiki/TileStache-Setup
