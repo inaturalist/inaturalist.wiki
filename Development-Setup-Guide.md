@@ -2,11 +2,16 @@
 
 This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda).
 
-# OS-Specific Setup
+# Dependencies
+
+You basically need to install [Ruby](http://www.ruby-lang.org/), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Sphinx](http://sphinxsearch.com/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
 ## Mac OS X Example
 * get xcode: http://developer.apple.com/technology/xcode.html
 * get homebrew: https://github.com/mxcl/homebrew/wiki/installation
+
+Ruby and rubygems should already be installed in OS X, unless you manually removed them.
+
 ```
 gem install rails
 brew install postgis
@@ -14,12 +19,15 @@ env ARCHFLAGS="-arch x86_64" gem install pg
 brew install sphinx
 ```
 
-
 The `arch` flag may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`. 
 
 ## Ubuntu Example
 
 Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine.
+
+## Windows Example
+
+??? If anyone can provide a working example here that would be great.
 
 # Set Up the Database
 
@@ -64,7 +72,6 @@ rails r tools/load_iconic_taxa.rb
 # Try it out
 rails s
 ```
-
 
 # Optional
 
