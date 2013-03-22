@@ -1,0 +1,81 @@
+# Summary
+
+This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda).
+
+# OS-Specific Setup
+
+## Mac OS X Example
+* get xcode: http://developer.apple.com/technology/xcode.html
+* get homebrew: https://github.com/mxcl/homebrew/wiki/installation
+```
+gem install rails
+brew install postgis
+env ARCHFLAGS="-arch x86_64" gem install pg
+brew install sphinx
+```
+
+
+The `arch` flag may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`. 
+
+## Ubuntu Example
+
+Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine.
+
+# Set Up the Database
+
+```
+createdb template_postgis
+psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
+psql template_postgis < /path/to/postgis.sql
+psql template_postgis < /path/to/spatial_ref_sys.sql
+rake db:setup
+```
+
+Note that this approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
+
+If you want to use a separate postgres user to connect you will need to futz with permissions.  Paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`
+
+# Installing iNat
+
+```
+# Get the code
+git clone git@github.com:inaturalist/inaturalist.git
+cd inaturalist/
+
+# Default config should work at first, but you will need to add API keys for things like 3rd party sign in
+cp config/config.yml.example config/config.yml
+cp config/database.yml.example config/database.yml
+cp config/gmaps_api_key.yml.example config/gmaps_api_key.yml
+cp config/smtp.yml.example config/smtp.yml
+
+# Set up your gems
+bundle
+
+# If you start running into rake version problems, try bundle exec rake instead
+rake db:setup
+rake thinking_sphinx:configure
+rake thinking_sphinx:start
+
+# Load seed data
+rails r tools/load_sources.rb 
+rails r tools/load_iconic_taxa.rb
+rails r tools/load_iconic_taxa.rb
+
+# Try it out
+rails s
+```
+
+
+# Optional
+
+## Create Test Users, Observations, and Posts
+
+```
+rails r tools/load_dummy_users.rb   
+rails r tools/load_dummy_observations.rb   
+rails r tools/load_dummy_posts.rb   
+```
+
+## Running a map tile server
+
+If you want to set up iNat GeoJSON tile server, check out "TileStache Setup":https://github.com/inaturalist/inaturalist/wiki/TileStache-Setup
