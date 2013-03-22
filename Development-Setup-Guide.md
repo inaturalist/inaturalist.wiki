@@ -67,7 +67,6 @@ rake thinking_sphinx:start
 # Load seed data
 rails r tools/load_sources.rb 
 rails r tools/load_iconic_taxa.rb
-rails r tools/load_iconic_taxa.rb
 
 # Try it out
 rails s
