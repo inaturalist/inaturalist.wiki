@@ -55,13 +55,13 @@ cp config/config.yml.example config/config.yml
 cp config/database.yml.example config/database.yml
 cp config/gmaps_api_key.yml.example config/gmaps_api_key.yml
 cp config/smtp.yml.example config/smtp.yml
+cp config/sphinx.yml.example config/sphinx.yml
 
 # Set up your gems
 bundle
 
 # If you start running into rake version problems, try bundle exec rake instead
-rake db:setup
-rake thinking_sphinx:configure
+rake thinking_sphinx:index
 rake thinking_sphinx:start
 
 # Load seed data
@@ -70,6 +70,9 @@ rails r tools/load_iconic_taxa.rb
 
 # Try it out
 rails s
+
+# Don't forget to start Delayed Job
+./script/delayed_job
 ```
 
 # Optional
