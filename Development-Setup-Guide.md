@@ -27,7 +27,7 @@ Should be pretty similar except with apt.  Recent versions of the sphinxsearch p
 
 ## Windows Example
 
-??? If anyone can provide a working example here that would be great.
+While a lot of the application will run in Windows, there are some underlying libraries that might be hard or impossible to install (imagemagick, wkhtmltopdf, etc), so we don't really recommend developing with Windows.
 
 # Set Up the Database
 
