@@ -23,7 +23,9 @@ The `arch` flag may not be necessary for you, but sometimes you can run into pro
 
 ## Ubuntu Example
 
-Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine.
+Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine. For troubleshooting, see
+
+* https://github.com/inaturalist/inaturalist/issues/187
 
 ## Windows Example
 
