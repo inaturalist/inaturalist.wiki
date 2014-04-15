@@ -12,7 +12,7 @@ You basically need to install [Ruby](http://www.ruby-lang.org/), [Rails](http://
 
 Ruby and rubygems should already be installed in OS X, unless you manually removed them.
 
-```
+```bash
 gem install rails
 brew install postgis
 env ARCHFLAGS="-arch x86_64" gem install pg
@@ -33,12 +33,11 @@ While a lot of the application will run in Windows, there are some underlying li
 
 # Set Up the Database
 
-```
+```bash
 createdb template_postgis
 psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
 psql template_postgis < /path/to/postgis.sql
 psql template_postgis < /path/to/spatial_ref_sys.sql
-rake db:setup
 ```
 
 Note that this approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
@@ -47,7 +46,7 @@ If you want to use a separate postgres user to connect you will need to futz wit
 
 # Installing iNat
 
-```
+```bash
 # Get the code
 git clone git@github.com:inaturalist/inaturalist.git
 cd inaturalist/
@@ -61,6 +60,9 @@ cp config/sphinx.yml.example config/sphinx.yml
 
 # Set up your gems
 bundle
+
+# Load the schema
+rake db:setup
 
 # If you start running into rake version problems, try bundle exec rake instead
 rake thinking_sphinx:index
