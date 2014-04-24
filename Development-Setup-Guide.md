@@ -6,7 +6,7 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 You basically need to install [Ruby](http://www.ruby-lang.org/), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Sphinx](http://sphinxsearch.com/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
-## Mac OS X Example
+## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
 * get homebrew: https://github.com/mxcl/homebrew/wiki/installation
 
@@ -21,13 +21,22 @@ brew install sphinx
 
 The `arch` flag may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`. 
 
-## Ubuntu Example
+## Ubuntu
 
 Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine. For troubleshooting, see
 
 * https://github.com/inaturalist/inaturalist/issues/187
 
-## Windows Example
+If you're running into errors with RGeo, e.g. `RGeo::Error::UnsupportedOperation: Method Geometry#contains? not defined`, make sure you've installed the geos dev libraries, e.g.
+
+```bash
+sudo aptitude install libgeos-dev
+sudo aptitude install libgeos++-dev
+bundle exec gem uninstall rgeo
+bundle update rgeo
+```
+
+## Windows
 
 While a lot of the application will run in Windows, there are some underlying libraries that might be hard or impossible to install (imagemagick, wkhtmltopdf, etc), so we don't really recommend developing with Windows.
 
