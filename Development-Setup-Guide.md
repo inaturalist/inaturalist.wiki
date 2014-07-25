@@ -4,7 +4,7 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 # Dependencies
 
-You basically need to install [Ruby](http://www.ruby-lang.org/), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Sphinx](http://sphinxsearch.com/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
+You basically need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-1.9.3-p484), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Sphinx](http://sphinxsearch.com/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
 ## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
@@ -15,11 +15,11 @@ Ruby and rubygems should already be installed in OS X, unless you manually remov
 ```bash
 gem install rails
 brew install postgis
-env ARCHFLAGS="-arch x86_64" gem install pg
-brew install sphinx
+brew install sphinx --pgsql
+brew install imagemagick wkhtmltopdf
 ```
 
-The `arch` flag may not be necessary for you, but sometimes you can run into problems compiling against different architectures.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`. 
+It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x86_64" gem install pg` if you run into problems compiling against different architectures later on.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`.
 
 ## Ubuntu
 
@@ -97,7 +97,3 @@ rails r tools/load_dummy_users.rb
 rails r tools/load_dummy_observations.rb   
 rails r tools/load_dummy_posts.rb   
 ```
-
-## Running a map tile server
-
-If you want to set up iNat GeoJSON tile server, check out "TileStache Setup":https://github.com/inaturalist/inaturalist/wiki/TileStache-Setup
