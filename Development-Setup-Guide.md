@@ -4,7 +4,7 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 # Dependencies
 
-You basically need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-1.9.3-p484), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Sphinx](http://sphinxsearch.com/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
+You basically need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-1.9.3-p484), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
 ## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
@@ -15,7 +15,6 @@ Ruby and rubygems should already be installed in OS X, unless you manually remov
 ```bash
 gem install rails
 brew install postgis
-brew install sphinx --pgsql
 brew install imagemagick wkhtmltopdf
 ```
 
@@ -23,7 +22,7 @@ It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x8
 
 ## Ubuntu
 
-Should be pretty similar except with apt.  Recent versions of the sphinxsearch package should work fine. For troubleshooting, see
+Should be pretty similar except with apt. For troubleshooting, see
 
 * https://github.com/inaturalist/inaturalist/issues/187
 
@@ -65,7 +64,6 @@ cp config/config.yml.example config/config.yml
 cp config/database.yml.example config/database.yml
 cp config/gmaps_api_key.yml.example config/gmaps_api_key.yml
 cp config/smtp.yml.example config/smtp.yml
-cp config/sphinx.yml.example config/sphinx.yml
 
 # Set up your gems
 bundle
@@ -73,14 +71,25 @@ bundle
 # Load the schema
 rake db:setup
 
-# If you start running into rake version problems, try bundle exec rake instead
-rake thinking_sphinx:index
-rake thinking_sphinx:start
-
 # Load seed data
 rails r tools/load_sources.rb 
 rails r tools/load_iconic_taxa.rb
+```
+### Elasticsearch
+Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
 
+```
+cd inaturalist
+curl -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-1.5.1.tar.gz
+tar -zxf elasticsearch-1.5.1.tar.gz
+mv elasticsearch-1.5.1 elasticsearch
+rm elasticsearch-1.5.1.tar.gz
+rake es:start
+rake es:rebuild
+```
+
+### Start the application
+```
 # Try it out
 rails s
 
