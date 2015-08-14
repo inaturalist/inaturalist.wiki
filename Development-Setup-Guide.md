@@ -84,6 +84,13 @@ curl -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-1.
 tar -zxf elasticsearch-1.5.1.tar.gz
 mv elasticsearch-1.5.1 elasticsearch
 rm elasticsearch-1.5.1.tar.gz
+
+# Install the kuromoji analyzer for Chinese / Kanji character support. 
+# Version may need to be changed
+cd elasticsearch
+bin/plugin install elasticsearch/elasticsearch-analysis-kuromoji/2.7.0
+cd ..
+
 rake es:start
 rake es:rebuild
 ```
