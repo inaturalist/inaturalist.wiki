@@ -80,19 +80,34 @@ Elasticsearch can be installed using package managers, but for development envir
 
 ```
 cd inaturalist
-curl -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-1.5.1.tar.gz
-tar -zxf elasticsearch-1.5.1.tar.gz
-mv elasticsearch-1.5.1 elasticsearch
-rm elasticsearch-1.5.1.tar.gz
+curl -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-x.x.x.tar.gz
+tar -zxf elasticsearch-x.x.x.tar.gz
+mv elasticsearch-x.x.x elasticsearch
+rm elasticsearch-x.x.x.tar.gz
 
 # Install the kuromoji analyzer for Chinese / Kanji character support. 
 # Version may need to be changed
 cd elasticsearch
-bin/plugin install elasticsearch/elasticsearch-analysis-kuromoji/2.7.0
+bin/plugin install analysis-kuromoji
 cd ..
 
 rake es:start
 rake es:rebuild
+```
+
+With homebrew:
+
+```
+brew install elasticsearch
+/usr/local/bin/plugin install analysis-kuromoji
+```
+
+Upgrading homebrew:
+
+```
+brew upgrade elasticsearch
+/usr/local/bin/plugin uninstall analysis-kuromoji
+/usr/local/bin/plugin install analysis-kuromoji
 ```
 
 ### Start the application
