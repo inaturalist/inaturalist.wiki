@@ -31,6 +31,7 @@ If you're running into errors with RGeo, e.g. `RGeo::Error::UnsupportedOperation
 ```bash
 sudo aptitude install libgeos-dev
 sudo aptitude install libgeos++-dev
+sudo aptitude install libproj-dev
 bundle exec gem uninstall rgeo
 bundle update rgeo
 ```
