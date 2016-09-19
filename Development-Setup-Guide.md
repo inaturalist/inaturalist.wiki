@@ -1,6 +1,6 @@
 # Summary
 
-This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda).
+This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda). Ubuntu users might also want to check out https://github.com/inaturalist/inaturalist/blob/master/.travis.yml, which we use for continuous integration and thus *should* be up-to-date at all times.
 
 # Dependencies
 
@@ -43,10 +43,10 @@ While a lot of the application will run in Windows, there are some underlying li
 # Set Up the Database
 
 ```bash
+psql -c "create extension postgis"
+psql -c 'create extension "uuid-ossp"'
 createdb template_postgis
 psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
-psql template_postgis < /path/to/postgis.sql
-psql template_postgis < /path/to/spatial_ref_sys.sql
 ```
 
 Note that this approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
