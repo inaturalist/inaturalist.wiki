@@ -75,6 +75,7 @@ rake db:setup
 # Load seed data
 rails r tools/load_sources.rb 
 rails r tools/load_iconic_taxa.rb
+rails r "Site.create( name: 'iNaturalist' )"
 ```
 ### Elasticsearch
 Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
@@ -122,12 +123,31 @@ rails s
 
 # Optional
 
-## Create Test Users, Observations, and Posts
+## Create Test Users, Places, and Observations
 
 ```
-rails r tools/load_dummy_users.rb   
-rails r tools/load_dummy_observations.rb   
-rails r tools/load_dummy_posts.rb   
+rails r "User.create( login: 'testerson', password: 'test', password_confirmation: 'test' )"
+rails r tools/import_natural_earth_countries.rb
+rails r tools/import_us_states.rb
+rails r tools/import_us_counties.rb
+rails r tools/load_dummy_observations.rb
+```
+
+## Some tools for making more test data
+
+```
+# import all California plant taxa from Calflora and make county checklists
+rails r tools/sync_calflora_lists.rb
+
+# import taxa from CSV, e.g. a lifelist you exported from iNat
+rails r tools/taxa_from_csv.rb PATH_TO_CSV
+
+# import taxa, conservation statuses, and listed taxa from NatureServe (need an API key from http://services.natureserve.org/idd/developer/index.jsp)
+rails r tools/natureserve_statuses.rb -ct TAXON_NAME -k NATURESERVE_API_KEY
+
+# Add taxon photos for some observed taxa
+rails r "Taxon.where('observations_count > 0').limit(100).each(&:set_photo_from_external)"
+
 ```
 
 # Production
