@@ -90,7 +90,7 @@ rm elasticsearch-x.x.x.tar.gz
 # Install the kuromoji analyzer for Chinese / Kanji character support. 
 # Version may need to be changed
 cd elasticsearch
-bin/plugin install analysis-kuromoji
+bin/elasticsearch-plugin install analysis-kuromoji
 cd ..
 
 rake es:start
