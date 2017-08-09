@@ -4,7 +4,7 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 # Dependencies
 
-You basically need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-2.2.0), [Rails](http://rubyonrails.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
+You need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-2.2.0), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
 ## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
@@ -19,6 +19,8 @@ brew install imagemagick wkhtmltopdf
 ```
 
 It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x86_64" gem install pg` if you run into problems compiling against different architectures later on.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`.
+
+One way to manage Node.js is with [NVM](https://github.com/creationix/nvm). The recommended version of Node.js can be found in the [.nvmrc](https://github.com/inaturalist/inaturalist/blob/master/.nvmrc) file.
 
 ## Ubuntu
 
@@ -111,6 +113,20 @@ brew upgrade elasticsearch
 /usr/local/bin/plugin uninstall analysis-kuromoji
 /usr/local/bin/plugin install analysis-kuromoji
 ```
+
+### React / Node Modules
+To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js is installed. If you're using nvm, run `nvm use`. Then, install node packages with:
+
+```
+npm install
+```
+
+With packages installed, the React JS can be built by running:
+
+```
+gulp webpack
+```
+This will create or update several `*-webpack.js` in `app/assets/javascripts/`. These JS assets are referenced in some views, so the application will not work properly without them. If you're working on the code and want to build new JS continuously as new React code is saved, just use `gulp` to keep it running.
 
 ### Start the application
 ```
