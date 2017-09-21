@@ -42,18 +42,18 @@ bundle update rgeo
 
 While a lot of the application will run in Windows, there are some underlying libraries that might be hard or impossible to install (imagemagick, wkhtmltopdf, etc), so we don't really recommend developing with Windows.
 
-# Set Up the Database
+# Set Up the Template Database
 
 ```bash
-psql -c "create extension postgis"
-psql -c 'create extension "uuid-ossp"'
 createdb template_postgis
+psql -d template_postgis -c "create extension postgis"
+psql -d template_postgis -c 'create extension "uuid-ossp"'
 psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
 ```
 
 Note that this approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
 
-If you want to use a separate postgres user to connect you will need to futz with permissions.  Paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`. If you installed `postgresql-9.3-postgis-2.1` on Ubuntu, it should be at `/usr/share/postgresql/9.3/contrib/postgis-2.1/postgis.sql`.
+If you want to use a separate postgres user to connect you will need to futz with permissions.  If you're going to take a more manual approach to postgis installation, the paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`. If you installed `postgresql-9.3-postgis-2.1` on Ubuntu, it should be at `/usr/share/postgresql/9.3/contrib/postgis-2.1/postgis.sql`.
 
 # Installing iNat
 
@@ -77,8 +77,11 @@ rake db:setup
 # Load seed data
 rails r tools/load_sources.rb 
 rails r tools/load_iconic_taxa.rb
-rails r "Site.create( name: 'iNaturalist' )"
+rails r "Site.create( name: 'iNaturalist', url: 'http://localhost:3000' )"
+rails r tools/import_natural_earth_countries.rb
+rails r tools/import_us_states.rb
 ```
+
 ### Elasticsearch
 Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
 
