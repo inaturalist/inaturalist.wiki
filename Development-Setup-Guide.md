@@ -15,12 +15,14 @@ Ruby and rubygems should already be installed in OS X, unless you manually remov
 ```bash
 gem install rails
 brew install postgis
-brew install imagemagick wkhtmltopdf
+brew install imagemagick
 ```
 
 It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x86_64" gem install pg` if you run into problems compiling against different architectures later on.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`.
 
 One way to manage Node.js is with [NVM](https://github.com/creationix/nvm). The recommended version of Node.js can be found in the [.nvmrc](https://github.com/inaturalist/inaturalist/blob/master/.nvmrc) file.
+
+Guides PDF exports also requires https://github.com/wkhtmltopdf/wkhtmltopdf, which used to be available in homebrew but not anymore. If you really want it you'll have to build from source, but it's not something you need for day-to-day development.
 
 ## Ubuntu
 
@@ -73,13 +75,6 @@ bundle
 
 # Load the schema
 rake db:setup
-
-# Load seed data
-rails r tools/load_sources.rb 
-rails r tools/load_iconic_taxa.rb
-rails r "Site.create( name: 'iNaturalist', url: 'http://localhost:3000' )"
-rails r tools/import_natural_earth_countries.rb
-rails r tools/import_us_states.rb
 ```
 
 ### Elasticsearch
@@ -131,6 +126,15 @@ gulp webpack
 ```
 This will create or update several `*-webpack.js` in `app/assets/javascripts/`. These JS assets are referenced in some views, so the application will not work properly without them. If you're working on the code and want to build new JS continuously as new React code is saved, just use `gulp` to keep it running.
 
+### Load some seed data
+```
+rails r tools/load_sources.rb 
+rails r tools/load_iconic_taxa.rb
+rails r "Site.create( name: 'iNaturalist', url: 'http://localhost:3000' )"
+rails r tools/import_natural_earth_countries.rb
+rails r tools/import_us_states.rb
+```
+
 ### Start the application
 ```
 # Try it out
@@ -145,7 +149,7 @@ rails s
 ## Create Test Users, Places, and Observations
 
 ```
-rails r "User.create( login: 'testerson', password: 'test', password_confirmation: 'test' )"
+rails r "User.create( login: 'testerson', password: 'test', password_confirmation: 'test', email: 'test@test.com' )"
 rails r tools/import_natural_earth_countries.rb
 rails r tools/import_us_states.rb
 rails r tools/import_us_counties.rb
