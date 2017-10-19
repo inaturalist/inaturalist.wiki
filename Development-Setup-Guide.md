@@ -64,9 +64,10 @@ If you want to use a separate postgres user to connect you will need to futz wit
 git clone git@github.com:inaturalist/inaturalist.git
 cd inaturalist/
 
-# Default config should work at first, but you will need to add API keys for things like 3rd party sign in
+# Default config should work at first, but you will to fill out some config files to get everything working
 cp config/config.yml.example config/config.yml
 cp config/database.yml.example config/database.yml
+cp config/secrets.yml.example config/secrets.yml
 cp config/gmaps_api_key.yml.example config/gmaps_api_key.yml
 cp config/smtp.yml.example config/smtp.yml
 
@@ -137,11 +138,21 @@ rails r tools/import_us_states.rb
 
 ### Start the application
 ```
-# Try it out
+# Try it out, home page should load at http://localhost:3000
 rails s
 
 # Don't forget to start Delayed Job
 ./script/delayed_job
+```
+
+### Install Node API
+This is a separate application written in node that serves our API. An increasing amount of iNat is based around this API so you'll need to get it working for a lot of the site to work. Our development team uses [NVM](https://github.com/creationix/nvm) to manage different node versions. You can find the current version of node we recommend in `.nvmrc`.
+```
+cd some/other/path/
+git clone git@github.com:inaturalist/iNaturalistAPI.git
+cd iNaturalistAPI/
+npm install
+node app.js # should run on port 4000 by default
 ```
 
 # Optional
