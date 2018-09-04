@@ -4,7 +4,7 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 # Dependencies
 
-You need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-2.2.0), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
+You need to install [Ruby](http://www.ruby-lang.org/) (currently on ruby-2.3.1), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple.
 
 ## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
