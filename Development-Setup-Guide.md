@@ -142,7 +142,7 @@ rails r tools/import_us_states.rb
 rails s
 
 # Don't forget to start Delayed Job
-./script/delayed_job
+./script/delayed_job start
 ```
 
 ### Install Node API
