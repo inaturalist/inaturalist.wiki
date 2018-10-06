@@ -152,6 +152,10 @@ cd some/other/path/
 git clone git@github.com:inaturalist/iNaturalistAPI.git
 cd iNaturalistAPI/
 npm install
+
+# Fill in vals to connect to Rails, Postgres, and elasticsearch
+cp config_example.js config.js
+
 node app.js # should run on port 4000 by default
 ```
 
