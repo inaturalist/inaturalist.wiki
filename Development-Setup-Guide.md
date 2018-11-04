@@ -83,7 +83,7 @@ Elasticsearch can be installed using package managers, but for development envir
 
 ```
 cd inaturalist
-curl -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-x.x.x.tar.gz
+curl -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-x.x.x.tar.gz
 tar -zxf elasticsearch-x.x.x.tar.gz
 mv elasticsearch-x.x.x elasticsearch
 rm elasticsearch-x.x.x.tar.gz
