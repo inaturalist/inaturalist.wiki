@@ -79,7 +79,7 @@ rake db:setup
 ```
 
 ### Elasticsearch
-Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
+Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version (we're using 5.6.x at the time of writing but check the one we're using [here](https://github.com/inaturalist/inaturalist/blob/master/.travis.yml#L25)) directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
 
 ```
 cd inaturalist
