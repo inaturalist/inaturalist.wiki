@@ -136,8 +136,10 @@ rails r tools/import_us_states.rb
 ```
 
 ### Install Redis
-brew install redis-server 
 
+```
+brew install redis-server 
+```
 
 ### Start the application
 ```
