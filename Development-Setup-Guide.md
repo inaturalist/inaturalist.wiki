@@ -68,7 +68,6 @@ cd inaturalist/
 cp config/config.yml.example config/config.yml
 cp config/database.yml.example config/database.yml
 cp config/secrets.yml.example config/secrets.yml
-cp config/gmaps_api_key.yml.example config/gmaps_api_key.yml
 cp config/smtp.yml.example config/smtp.yml
 
 # Set up your gems
@@ -136,8 +135,15 @@ rails r tools/import_natural_earth_countries.rb
 rails r tools/import_us_states.rb
 ```
 
+### Install Redis
+brew install redis-server 
+
+
 ### Start the application
 ```
+# start up redis 
+redis-server
+
 # Try it out, home page should load at http://localhost:3000
 rails s
 
@@ -164,7 +170,7 @@ node app.js # should run on port 4000 by default
 ## Create Test Users, Places, and Observations
 
 ```
-rails r "User.create( login: 'testerson', password: 'test', password_confirmation: 'test', email: 'test@test.com' )"
+rails r "User.create( login: 'testerson', password: 'tester', password_confirmation: 'tester', email: 'test@test.com' )"
 rails r tools/import_natural_earth_countries.rb
 rails r tools/import_us_states.rb
 rails r tools/import_us_counties.rb
