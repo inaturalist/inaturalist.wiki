@@ -135,16 +135,20 @@ rails r tools/import_natural_earth_countries.rb
 rails r tools/import_us_states.rb
 ```
 
-### Install Redis
+### Install Redis & Memcache
 
 ```
 brew install redis-server 
+brew install memcached
 ```
 
 ### Start the application
 ```
 # start up redis 
 redis-server
+
+# start up memcache (this is only really required for running in prod mode and some background processing)
+memcached -d
 
 # Try it out, home page should load at http://localhost:3000
 rails s
