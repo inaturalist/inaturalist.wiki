@@ -127,12 +127,13 @@ gulp webpack
 This will create or update several `*-webpack.js` in `app/assets/javascripts/`. These JS assets are referenced in some views, so the application will not work properly without them. If you're working on the code and want to build new JS continuously as new React code is saved, just use `gulp` to keep it running.
 
 ### Load some seed data
+These are all optional but they'll probably help.
 ```
 rails r tools/load_sources.rb 
 rails r tools/load_iconic_taxa.rb
 rails r "Site.create( name: 'iNaturalist', url: 'http://localhost:3000' )"
 rails r tools/import_natural_earth_countries.rb
-rails r tools/import_us_states.rb
+rails r tools/import_us_states.rb # The US Census may block access to data from outside the US
 ```
 
 ### Install Redis & Memcache
