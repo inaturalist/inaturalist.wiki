@@ -64,17 +64,10 @@ If you want to use a separate postgres user to connect you will need to futz wit
 git clone git@github.com:inaturalist/inaturalist.git
 cd inaturalist/
 
-# Default config should work at first, but you will want to fill out some config files to get everything working
-cp config/config.yml.example config/config.yml
-cp config/database.yml.example config/database.yml
-cp config/secrets.yml.example config/secrets.yml
-cp config/smtp.yml.example config/smtp.yml
-
-# Set up your gems
-bundle
-
-# Load the schema
-rake db:setup
+# Set up your gems, config files, and database. Note that you will need to fill
+# out some of the config YML files in config/ to get absolutely everything
+# working, especially third party services
+ruby bin/setup
 ```
 
 ### Elasticsearch
