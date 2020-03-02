@@ -44,19 +44,6 @@ bundle update rgeo
 
 While a lot of the application will run in Windows, there are some underlying libraries that might be hard or impossible to install (imagemagick, wkhtmltopdf, etc), so we don't really recommend developing with Windows.
 
-# Set Up the Template Database
-
-```bash
-createdb template_postgis
-psql -d template_postgis -c "create extension postgis"
-psql -d template_postgis -c 'create extension "uuid-ossp"'
-psql template_postgis -c "UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template_postgis'"
-```
-
-Note that this approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
-
-If you want to use a separate postgres user to connect you will need to futz with permissions.  If you're going to take a more manual approach to postgis installation, the paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`. If you installed `postgresql-9.3-postgis-2.1` on Ubuntu, it should be at `/usr/share/postgresql/9.3/contrib/postgis-2.1/postgis.sql`.
-
 # Installing iNat
 
 ```bash
@@ -70,7 +57,12 @@ cd inaturalist/
 ruby bin/setup
 ```
 
-### Elasticsearch
+## About the template database
+Note that our approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
+
+If you want to use a separate postgres user to connect you will need to futz with permissions.  If you're going to take a more manual approach to postgis installation, the paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`. If you installed `postgresql-9.3-postgis-2.1` on Ubuntu, it should be at `/usr/share/postgresql/9.3/contrib/postgis-2.1/postgis.sql`.
+
+## Elasticsearch
 Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version (we're using 5.6.x at the time of writing but check the one we're using [here](https://github.com/inaturalist/inaturalist/blob/master/.travis.yml#L25)) directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume there exists a folder inaturalist/elasticsearch (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. Visit https://www.elastic.co/downloads/elasticsearch to see the latest version:
 
 ```
@@ -105,7 +97,7 @@ brew upgrade elasticsearch
 /usr/local/bin/plugin install analysis-kuromoji
 ```
 
-### React / Node Modules
+## React / Node Modules
 To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js is installed. If you're using nvm, run `nvm use`. Then, install node packages with:
 
 ```
@@ -119,7 +111,7 @@ gulp webpack
 ```
 This will create or update several `*-webpack.js` in `app/assets/javascripts/`. These JS assets are referenced in some views, so the application will not work properly without them. If you're working on the code and want to build new JS continuously as new React code is saved, just use `gulp` to keep it running.
 
-### Load some seed data
+# Load some seed data
 These are all optional but they'll probably help.
 ```
 rails r tools/load_sources.rb 
@@ -129,14 +121,14 @@ rails r tools/import_natural_earth_countries.rb
 rails r tools/import_us_states.rb # The US Census may block access to data from outside the US
 ```
 
-### Install Redis & Memcache
+# Install Redis & Memcache
 
 ```
 brew install redis-server 
 brew install memcached
 ```
 
-### Start the application
+# Start the application
 ```
 # start up redis 
 redis-server
@@ -151,7 +143,7 @@ rails s
 ./script/delayed_job start
 ```
 
-### Install Node API
+# Install Node API
 This is a separate application written in node that serves our API. An increasing amount of iNat is based around this API so you'll need to get it working for a lot of the site to work. Our development team uses [NVM](https://github.com/creationix/nvm) to manage different node versions. You can find the current version of node we recommend in `.nvmrc`.
 ```
 cd some/other/path/
