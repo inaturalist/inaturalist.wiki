@@ -98,7 +98,7 @@ brew upgrade elasticsearch
 ```
 
 ## React / Node Modules
-To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js is installed. If you're using nvm, run `nvm use`. Then, install node packages with:
+To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js and npm are installed. If you're using nvm, run `nvm use`. Then, install node packages with:
 
 ```
 npm install
@@ -107,9 +107,11 @@ npm install
 With packages installed, the React JS can be built by running:
 
 ```
-gulp webpack
+./node_modules/.bin/gulp webpack
 ```
 This will create or update several `*-webpack.js` in `app/assets/javascripts/`. These JS assets are referenced in some views, so the application will not work properly without them. If you're working on the code and want to build new JS continuously as new React code is saved, just use `gulp` to keep it running.
+
+We usually add the `node_modules/.bin` dir to our path to make this easier, e.g. `PATH=$PATH:./node_modules/.bin`
 
 # Load some seed data
 These are all optional but they'll probably help.
