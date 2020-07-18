@@ -1,6 +1,6 @@
 Open source Rails app behind "iNaturalist.org":http://inaturalist.org/
 
-Want to help out?  Fork the project and check out the "Development Setup Guide":http://wiki.github.com/inaturalist/inaturalist/development-setup-guide (might be a bit out of date, contact "kueda":http://github.com/kueda if you hit problems getting set up).
+Want to help out?  Fork the project and check out the "Development Setup Guide":https://github.com/inaturalist/inaturalist/wiki/Development-Setup-Guide (might be a bit out of date, contact "kueda":http://github.com/kueda if you hit problems getting set up).
 
 Please submit any bugs or annoyances to "Github":http://github.com/inaturalist/inaturalist/issues
 
