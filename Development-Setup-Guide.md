@@ -4,13 +4,18 @@ This guide should get iNaturalist running in your local dev environment. It assu
 
 # Dependencies
 
-You need to install [Ruby](http://www.ruby-lang.org/) (check the [current version](https://github.com/inaturalist/inaturalist/blob/main/.ruby-version)), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) to get a minimally operational setup. Most modern *nix package managers will make this pretty simple, thouh we use [RVM](https://rvm.io) and [NVM](https://github.com/nvm-sh/nvm) to manage Ruby and Node versions, respectively, so we recommend installing them to make that part of setup easier.
+iNat has a lot of dependencies ([Ruby](http://www.ruby-lang.org/), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) at minimum). We'll try and walk you through installing them in as few steps as possible. We're going to assume you're using OS X and using homebrew to manage most installation, but most modern *nix package managers will make this pretty simple (we've added a few notes for Ubuntu since we use it in production).
 
 ## Mac OS X
 * get xcode: http://developer.apple.com/technology/xcode.html
 * get homebrew: https://github.com/mxcl/homebrew/wiki/installation
 
-Ruby and rubygems should already be installed in OS X, unless you manually removed them, though we highly recommend using [RVM](https://rvm.io).
+Ruby and rubygems should already be installed in OS X, unless you manually removed them, though we highly recommend using [RVM](https://rvm.io):
+
+```bash
+curl -sSL https://get.rvm.io | bash -s stable
+```
+Ok, let's get the other basics covered:
 
 ```bash
 brew install imagemagick
@@ -21,11 +26,9 @@ brew install postgis # Don't forget to follow the homebrew instructions to actua
 
 It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x86_64" gem install pg` if you run into problems compiling against different architectures later on.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`.
 
-One way to manage Node.js is with [NVM](https://github.com/creationix/nvm). The recommended version of Node.js can be found in the [.nvmrc](https://github.com/inaturalist/inaturalist/blob/master/.nvmrc) file. If you use nvm, getting the right node set up should be as simple as `nvm use`.
-
 ## Ubuntu
 
-Should be pretty similar except with apt. For troubleshooting, see https://github.com/inaturalist/inaturalist/issues/187
+Should be pretty similar except with apt. We use Ubuntu in production and for continuous integration, so you could use our [Travis configuration](https://github.com/inaturalist/inaturalist/blob/main/.travis.yml) as a guide. For troubleshooting, see https://github.com/inaturalist/inaturalist/issues/187
 
 If you're running into errors with RGeo, e.g. `RGeo::Error::UnsupportedOperation: Method Geometry#contains? not defined`, make sure you've installed the geos dev libraries, e.g.
 
@@ -43,9 +46,11 @@ While a lot of the application will run in Windows, there are some underlying li
 
 # Installing iNat
 
+Now that you have the basic dependencies, let's get the iNat Rails repo installed and running:
+
 ```bash
 # Get the code
-git clone git@github.com:inaturalist/inaturalist.git
+git clone https://github.com/inaturalist/inaturalist.git
 cd inaturalist/
 
 # If you're using RVM, make sure you're using the right Ruby version
@@ -61,6 +66,7 @@ ruby bin/setup
 ```
 
 ## Elasticsearch
+
 Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version (we're using 5.6.x at the time of writing but check the one we're using [here](https://github.com/inaturalist/inaturalist/blob/master/.travis.yml#L26)) directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume inaturalist/elasticsearch exists (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. The following commands assume you're installing it on OS X, but visit https://www.elastic.co/downloads/elasticsearch to see the latest version for your OS:
 
 ```bash
@@ -101,7 +107,15 @@ brew upgrade elasticsearch
 ```
 
 ## React / Node Modules
-To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js and npm are installed. If you're using nvm, run `nvm use`. Then, install node packages with:
+To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js and npm are installed. We recommend using [NVM](https://github.com/creationix/nvm) to get the right node version:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+nvm use
+
+```
+
+Then, install node packages:
 
 ```bash
 npm install
@@ -144,12 +158,12 @@ rails s
 ```
 
 # Install Node API
-This is a separate application written in node that serves our API. An increasing amount of iNat is based around this API so you'll need to get it working for a lot of the site to work. Our development team uses [NVM](https://github.com/creationix/nvm) to manage different node versions. You can find the current version of node we recommend in `.nvmrc`.
+This is a separate application written in node that serves our API. An increasing amount of iNat is based around this API so you'll need to get it working for a lot of the site to work.
 ```bash
 cd some/other/path/
-git clone git@github.com:inaturalist/iNaturalistAPI.git
+git clone https://github.com/inaturalist/iNaturalistAPI.git
 cd iNaturalistAPI/
-nvm use
+nvm use # if using nvm, if not check `.nvmrc` for the current version
 npm install
 
 # Fill in vals to connect to Rails, Postgres, and elasticsearch
