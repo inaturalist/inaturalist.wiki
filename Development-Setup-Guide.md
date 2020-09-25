@@ -64,10 +64,11 @@ ruby bin/setup
 # Note that you will need to fill out some of the config YML files in config/ to
 # get absolutely everything working, especially third party services.
 ```
+If you want to set up the database manually, see [this note about the template database](#about-the-template-database).
 
 ## Elasticsearch
 
-Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version (we're using 5.6.x at the time of writing but check the one we're using [here](https://github.com/inaturalist/inaturalist/blob/master/.travis.yml#L26)) directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume inaturalist/elasticsearch exists (so if you really want to install elasticsearch somewhere, minimally symlink the directory to inaturalist/elasticsearch). The downloaded version doesn't need to be 'installed' per se, just downloaded and uncompressed. The following commands assume you're installing it on OS X, but visit https://www.elastic.co/downloads/elasticsearch to see the latest version for your OS:
+Elasticsearch can be installed using package managers, but for development environments we recommend downloading the latest version (we're using 5.6.x at the time of writing but check the one we're using [here](https://github.com/inaturalist/inaturalist/blob/master/.travis.yml#L26)) directly from the Elasticsearch website and extracting it into the same folder as the checked-out code. There are rake tasks for elasticsearch that assume inaturalist/elasticsearch exists (so if you really want to install elasticsearch somewhere else, minimally symlink the directory to inaturalist/elasticsearch). Visit https://www.elastic.co/downloads/elasticsearch to see the latest version for your OS.
 
 ```bash
 cd inaturalist
@@ -105,6 +106,8 @@ brew upgrade elasticsearch
 /usr/local/bin/plugin uninstall analysis-kuromoji
 /usr/local/bin/plugin install analysis-kuromoji
 ```
+
+If at any point you see errors like `FORBIDDEN/12/index read-only`, see [this note about disk space issues](#elasticsearch-disk-space-issues).
 
 ## React / Node Modules
 To compile the JavaScript needed for [React](https://facebook.github.io/react/)-based pages, first make sure Node.js and npm are installed. We recommend using [NVM](https://github.com/creationix/nvm) to get the right node version:
@@ -208,6 +211,37 @@ rails r "Taxon.where('observations_count > 0').limit(100).each(&:set_photo_from_
 Note that our approach depends on leaving the `template` option in the `database.yml` file.  In theory Rails will use `template_postgis` as a template when creating the databases for each environment, and copy all the PostGIS functions over accordingly.  This is particularly important for testing, where the database is constantly getting dropped and re-created.  
 
 If you want to use a separate postgres user to connect you will need to futz with permissions.  If you're going to take a more manual approach to postgis installation, the paths to the postgis files vary based on how you set it up.  If you installed it with homebrew, they should be be somewhere like `/usr/local/Cellar/postgis/1.5.2/share/postgis/postgis.sql`. If you installed `postgresql-9.3-postgis-2.1` on Ubuntu, it should be at `/usr/share/postgresql/9.3/contrib/postgis-2.1/postgis.sql`.
+
+## Elasticsearch disk space issues
+
+Elasticsearch likes to have a many gigs of disk overhead, even if it's not going to use them, so if you're running low on disk you might see errors like `[{"type":"cluster_block_exception","reason":"index [development_users] blocked by: [FORBIDDEN/12/index read-only / allow delete (api)];"}]`. That means elasticsearch has detected that the disk it's writing to has less free space than it wants, so it's made itself read-only to prevent the disk from filling up. For development purposes, that threshold is probably too high. To get around it, reconfigure the thresholds:
+
+```bash
+curl -XPUT 'localhost:9200/_cluster/settings' -H "Content-Type: application/json" -d '
+{
+  "transient": {
+    "cluster.routing.allocation.disk.watermark.low": "100gb",
+    "cluster.routing.allocation.disk.watermark.high": "50gb",
+    "cluster.routing.allocation.disk.watermark.flood_stage": "10gb",
+    "cluster.info.update.interval": "1m"
+  }
+}'
+
+```
+Play with the values, but the `flood_stage` is probably what you want to lower. Then you need to tell ES to get out of read-only mode:
+
+```bash
+curl -XPUT 'localhost:9200/_all/_settings' -H "Content-Type: application/json" -d '
+{
+    "index" : {
+        "blocks" : {
+          "read_only_allow_delete": false
+        }
+    }
+}'
+
+```
+You can read more about these issues on [Stack Overflow](https://stackoverflow.com/questions/50609417/elasticsearch-error-cluster-block-exception-forbidden-12-index-read-only-all) and the [Elasticsearch docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/disk-allocator.html).
 
 ## Running in production
 
