@@ -19,7 +19,7 @@ Ok, let's get the other basics covered:
 
 ```bash
 brew install imagemagick
-brew install redis-server 
+brew install redis
 brew install memcached
 brew install postgis # Don't forget to follow the homebrew instructions to actually start postgres
 ```
