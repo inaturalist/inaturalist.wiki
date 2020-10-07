@@ -154,7 +154,7 @@ redis-server
 memcached -d
 
 # Try it out, home page should load at http://localhost:3000
-rails s
+rails s -b 127.0.0.1
 
 # Optional: start a delayed job worker (not required to just get the server running)
 ./script/delayed_job start
