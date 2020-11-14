@@ -26,6 +26,14 @@ brew install postgis # Don't forget to follow the homebrew instructions to actua
 
 It may be necessary to install the pg gem manually with `env ARCHFLAGS="-arch x86_64" gem install pg` if you run into problems compiling against different architectures later on.  If you hit problems, you can view the arch a particular file was compiled against with `which ruby`.
 
+### Pinning PostGIS and PostgreSQL
+
+Updating PostGIS for new versions of PostgreSQL isn't always trivial, and homebrew will [somtimes](https://github.com/Homebrew/homebrew-core/issues/47077) choose to upgrade these dependencies for you while performing totally unrelated commands, which might leave you with an inoperable database. You might want to avoid this by ["pinning"](https://docs.brew.sh/Manpage#pin-formula) these formulas:
+
+```bash
+brew pin postgis postgresql
+```
+
 ## Ubuntu
 
 Should be pretty similar except with apt. We use Ubuntu in production and for continuous integration, so you could use our [Travis configuration](https://github.com/inaturalist/inaturalist/blob/main/.travis.yml) as a guide. For troubleshooting, see https://github.com/inaturalist/inaturalist/issues/187
