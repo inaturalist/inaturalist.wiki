@@ -1,6 +1,6 @@
 # Summary
 
-This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda). Ubuntu users might also want to check out https://github.com/inaturalist/inaturalist/blob/master/.travis.yml, which we use for continuous integration and thus *should* be up-to-date at all times.
+This guide should get iNaturalist running in your local dev environment. It assumes you know how to use git and are at least somewhat familiar with Rails. It also might be pretty rough and out of date, so if you hit problems, contact [kueda](http://github.com/kueda). Ubuntu users might also want to check out our [Github Actions CI config](https://github.com/inaturalist/inaturalist/blob/main/.github/workflows/CI.yml), which demonstrates how we assemble a build environment for automated testing.
 
 # Dependencies
 
@@ -36,7 +36,7 @@ brew pin postgis postgresql
 
 ## Ubuntu
 
-Should be pretty similar except with apt. We use Ubuntu in production and for continuous integration, so you could use our [Travis configuration](https://github.com/inaturalist/inaturalist/blob/main/.travis.yml) as a guide. For troubleshooting, see https://github.com/inaturalist/inaturalist/issues/187
+Should be pretty similar except with apt. We use Ubuntu in production and for continuous integration, so you could use [Github Actions CI config](https://github.com/inaturalist/inaturalist/blob/main/.github/workflows/CI.yml) as a guide. For troubleshooting, see https://github.com/inaturalist/inaturalist/issues/187
 
 If you're running into errors with RGeo, e.g. `RGeo::Error::UnsupportedOperation: Method Geometry#contains? not defined`, make sure you've installed the geos dev libraries, e.g.
 
