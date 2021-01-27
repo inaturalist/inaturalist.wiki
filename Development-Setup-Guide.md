@@ -7,8 +7,8 @@ This guide should get iNaturalist running in your local dev environment. It assu
 iNat has a lot of dependencies ([Ruby](http://www.ruby-lang.org/), [Rails](http://rubyonrails.org/), [Node.js](https://nodejs.org/), [PostgreSQL](http://www.postgresql.org/), [PostGIS](http://postgis.refractions.net/), and [Elasticsearch](https://www.elastic.co/products/elasticsearch/) at minimum). We'll try and walk you through installing them in as few steps as possible. We're going to assume you're using OS X and using homebrew to manage most installation, but most modern *nix package managers will make this pretty simple (we've added a few notes for Ubuntu since we use it in production).
 
 ## Mac OS X
-* get xcode: http://developer.apple.com/technology/xcode.html
-* get homebrew: https://github.com/mxcl/homebrew/wiki/installation
+* get xcode: https://developer.apple.com/xcode
+* get homebrew: https://brew.sh
 
 Ruby and rubygems should already be installed in OS X, unless you manually removed them, though we highly recommend using [RVM](https://rvm.io):
 
