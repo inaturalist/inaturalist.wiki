@@ -151,6 +151,8 @@ The following are optional but they'll probably help.
 rails r tools/load_sources.rb
 # Load the basic iconic taxa to get the taxonomy started
 rails r tools/load_iconic_taxa.rb
+# Generate translation files
+rake inaturalist:generate_translations_js
 ```
 
 # Start the application
