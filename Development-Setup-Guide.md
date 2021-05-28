@@ -81,7 +81,7 @@ Elasticsearch can be installed using package managers, but for development envir
 ```bash
 cd inaturalist
 curl -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.3.1-darwin-x86_64.tar.gz
-tar -zxf elasticsearch-7.3.1.tar.gz
+tar -zxf elasticsearch-7.3.1-darwin-x86_64.tar.gz
 mv elasticsearch-7.3.1 elasticsearch
 rm elasticsearch-7.3.1.tar.gz
 
