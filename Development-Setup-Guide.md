@@ -76,10 +76,10 @@ nvm install
 # Install node packages
 npm install
 
-# Build all the React JS files with gulp. This will start an ongoing process
-# that will rebuild whenever it detects changes to the react files. For now
-# you can just run it once and cancel out when it's done
-npx gulp 
+# Build all the React JS files with webpack. You could also start an ongoing
+# process that will rebuild whenever it detects changes to the react files using
+# `npm run webpack-watch`
+npm run webpack 
 ```
 
 That should get you mostly set up in Rails. Here's some optional stuff you'll probably want want to do
