@@ -86,7 +86,7 @@ That should get you mostly set up in Rails. Here's some optional stuff you'll pr
 
 ```zsh
 # Create an admin user for yourself. You'll probably want to edit the credentials here
-bundle exec rails r "admin = User.create!( login: 'admin', email: 'admin@localhost', password: 'adminpassword', password_confirmation: 'adminpassword' ); admin.roles << Role::ADMIN_ROLE"
+bundle exec rails r "admin = User.create!( login: 'admin', email: 'admin@youremaildomain.net', password: 'adminpassword', password_confirmation: 'adminpassword', confirmed_at: Time.now ); admin.roles << Role::ADMIN_ROLE"
 
 # Install some GIS software and load some timezones and places
 brew install gdal
@@ -111,7 +111,7 @@ npm install
 node app.js
 ```
 
-Unfortunatley if you have an M1 Mac you're going to hit [problems compiling mapnik](https://github.com/mapnik/node-mapnik/issues/983). Instead, do this:
+Unfortunately if you have an M1 Mac you're going to hit [problems compiling mapnik](https://github.com/mapnik/node-mapnik/issues/983). Instead, do this:
 
 ```zsh
 git checkout no-maps
