@@ -96,6 +96,7 @@ bundle exec rails r tools/load_time_zone_geometries.rb combined-shapefile-with-o
 bundle exec rails r tools/import_natural_earth_countries.rb
 bundle exec rails r tools/import_us_states.rb
 bundle exec rails r tools/import_us_counties.rb # probably overkill for development
+ruby script/delayed_job start # enables notification feed in Dashboard
 ```
 
 # Node app (API)
