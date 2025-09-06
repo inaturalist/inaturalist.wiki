@@ -36,16 +36,22 @@ git clone git@github.com:inaturalist/inaturalist.git
 git clone git@github.com:inaturalist/iNaturalistAPI.git
 cd inaturalist
 
-# Install the specified Ruby version and use it. Note that CFLAGS seems to be required if you have an M1
+# Install the specified Ruby version and use it. Note that CFLAGS seems to be required if you have an Apple Silicon (M#) processor
 CFLAGS="-Wno-error=implicit-function-declaration" rvm install $(cat .ruby-version)
 rvm use
 
 # Install gems w/ CFLAGS
 gem install bundler
-CFLAGS="-Wno-error=implicit-function-declaration" bundle
+CFLAGS="-Wno-error=implicit-function-declaration" bundle 
 
 # Customize the docker config
 cp docker-compose.override.yml.example docker-compose.override.yml
+```
+
+If you encounter problems building the `pg` gem, you may need to configure bundler to know where homebrew placed the libpq headers. 
+```zsh
+bundle config build.pg "--with-cflags=-I/opt/homebrew/opt/libpq/include --with-ldflags=-L/opt/homebrew/opt/libpq/lib"
+CFLAGS="-Wno-error=implicit-function-declaration" bundle
 ```
 
 Customize the values in `docker-compose.override.yml` if you want a username and password for Postgres that aren't inaturalist / inaturalist. See the [Docker docs](https://registry.hub.docker.com/_/postgres/) for other available postgres ENV variables.
