@@ -40,6 +40,11 @@ cd inaturalist
 CFLAGS="-Wno-error=implicit-function-declaration" rvm install $(cat .ruby-version)
 rvm use
 
+# If that fails (and it seems to) try
+
+rvm install $(cat .ruby-version) --with-openssl-dir=$(brew --prefix openssl@3) --with-readline-dir=$(brew --prefix readline)
+rvm use
+
 # Install gems w/ CFLAGS
 gem install bundler
 CFLAGS="-Wno-error=implicit-function-declaration" bundle 
