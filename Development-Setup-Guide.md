@@ -36,18 +36,12 @@ git clone git@github.com:inaturalist/inaturalist.git
 git clone git@github.com:inaturalist/iNaturalistAPI.git
 cd inaturalist
 
-# Install the specified Ruby version and use it. Note that CFLAGS seems to be required if you have an Apple Silicon (M#) processor
-CFLAGS="-Wno-error=implicit-function-declaration" rvm install $(cat .ruby-version)
-rvm use
-
-# If that fails (and it seems to) try
-
+# Install the specified Ruby version and use it.
 rvm install $(cat .ruby-version) --with-openssl-dir=$(brew --prefix openssl@3) --with-readline-dir=$(brew --prefix readline)
 rvm use
 
-# Install gems w/ CFLAGS
+# Install gems 
 gem install bundler
-CFLAGS="-Wno-error=implicit-function-declaration" bundle 
 
 # Customize the docker config
 cp docker-compose.override.yml.example docker-compose.override.yml
