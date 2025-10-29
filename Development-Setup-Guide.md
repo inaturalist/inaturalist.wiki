@@ -93,8 +93,6 @@ That should get you mostly set up in Rails. Here's some optional stuff you'll pr
 # Create an admin user for yourself. You'll probably want to edit the credentials here
 bundle exec rails r "admin = User.create!( login: 'admin', email: 'admin@youremaildomain.net', password: 'adminpassword', password_confirmation: 'adminpassword', confirmed_at: Time.now ); admin.roles << Role::ADMIN_ROLE”
 
-You probably also want to create `UserPrivilege`s for this user, specifically `INTERACTION` so they can add identifications.
-
 # Install some GIS software and load some timezones and places
 brew install gdal
 curl -OL "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2021c/timezones-with-oceans.shapefile.zip"
@@ -105,6 +103,8 @@ bundle exec rails r tools/import_us_states.rb
 bundle exec rails r tools/import_us_counties.rb # probably overkill for development
 ruby script/delayed_job start # enables notification feed in Dashboard
 ```
+
+You probably also want to create `UserPrivilege`s for this user, specifically `INTERACTION` so they can add identifications.
 
 If you are running into trouble with `rgeo` & `geos` while importing places (`GEOS is not available, but is required for correct interpretation of polygons in shapefiles`), it might be an arch issue. Try [uninstalling and installing rgeo as follows](https://github.com/rgeo/rgeo-shapefile/issues/25#issuecomment-351187661):
 ```zsh
