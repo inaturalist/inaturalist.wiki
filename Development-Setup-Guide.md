@@ -91,7 +91,7 @@ That should get you mostly set up in Rails. Here's some optional stuff you'll pr
 
 ```zsh
 # Create an admin user for yourself. You'll probably want to edit the credentials here
-bundle exec rails r "admin = User.create!( login: 'admin', email: 'admin@youremaildomain.net', password: 'adminpassword', password_confirmation: 'adminpassword', confirmed_at: Time.now ); admin.roles << Role::ADMIN_ROLE”
+bundle exec rails r "admin = User.create!( login: 'admin', email: 'admin@youremaildomain.net', password: 'adminpassword', password_confirmation: 'adminpassword', confirmed_at: Time.now ); admin.roles << Role::ADMIN_ROLE"
 
 # Install some GIS software and load some timezones and places
 brew install gdal
