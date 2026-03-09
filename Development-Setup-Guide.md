@@ -60,6 +60,18 @@ Customize the values in `docker-compose.override.yml` if you want a username and
 make services
 ```
 
+If you are running on a M* (ARM) Mac, you may see the error:
+```
+ no matching manifest for linux/arm64/v8 in the manifest list entries: no match for platform in manifest: not found
+```
+
+To fix this add the following line to your `docker-compose.override.yml` within the `pg` service. This will emulate an amd64 architecture.
+```
+...
+    platform: linux/amd64
+...
+```
+
 If you don't think you'll *ever* work on the API you can also run `make services-api` to include the API and run in the foreground (you'll also need to add working versions of `docker-compose.override.yml` and `config.js` to that directory to get the API to run). If iNaturalistAPI is not in a sibling directory to this repository specify the path as such: `make services-api API_PATH=path/to/api`.
 
 ```zsh
